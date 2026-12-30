@@ -157,7 +157,7 @@ export function Create() {
         목록으로
       </Link>
       <div className="create-head">
-        <h1 className="serif">게임 만들기</h1>
+        <h1 className="title-font">게임 만들기</h1>
         <label className="field name">
           게임 이름
           <input type="text" maxLength={40} value={name} onChange={(e) => (setError(''), setForm((f) => ({ ...f, name: e.target.value })))} />
@@ -180,7 +180,7 @@ export function Create() {
           {questions.map((item, i) => (
             <li key={i}>
               <button type="button" aria-current={i === current} onClick={() => (setCurrent(i), setError(''))}>
-                <span className="serif">Q{i + 1}</span>
+                <span className="title-font">Q{i + 1}</span>
                 <span className={item.text ? 'preview' : 'preview empty'}>{item.text || '아직 비어 있어요'}</span>
               </button>
             </li>

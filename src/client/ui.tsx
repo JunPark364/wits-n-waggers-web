@@ -84,7 +84,7 @@ export const Link = ({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>
 
 export const Notice = ({ title, children }: { title: string; children?: ReactNode }) => (
   <main className="notice">
-    <h1 className="serif">{title}</h1>
+    <h1 className="title-font">{title}</h1>
     {children}
     <Link className="btn" href="/">
       게임 목록으로

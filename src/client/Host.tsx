@@ -39,14 +39,14 @@ function LobbyScreen({ view, send }: { view: GameView; send: Send }) {
   const full = view.teams.length >= MAX_TEAMS;
   return (
     <main className="page lobby">
-      <h1 className="serif">{view.name}</h1>
+      <h1 className="title-font">{view.name}</h1>
       <div className="lobby-body">
         <section>
           <h2>참가 신청</h2>
           <div className="stack">
             {view.pending.map((p) => (
               <div className="applicant" key={p.id}>
-                <span className="serif">{p.name}</span>
+                <span className="name-font">{p.name}</span>
                 <button type="button" className="btn dark" aria-label={`${p.name} 거절`} onClick={() => send({ t: 'reject', id: p.id })}>
                   거절
                 </button>
@@ -68,7 +68,7 @@ function LobbyScreen({ view, send }: { view: GameView; send: Send }) {
               if (!team) return <div key={color} className="slot" style={{ border: `2px dashed ${color}` }} />;
               return (
                 <div key={color} className="slot filled" style={{ borderColor: color }}>
-                  <span className="serif">{team.name}</span>
+                  <span className="name-font">{team.name}</span>
                   <span className="pieces">
                     <Meeple color={color} size={36} />
                     <Meeple color={color} size={24} />
@@ -135,7 +135,7 @@ function Header({ view, send }: { view: GameView; send: Send }) {
             <div className="team" key={team.id}>
               <div className="team-top">
                 <span className="square" style={{ background: color }} />
-                <span className="serif team-name">{team.name}</span>
+                <span className="name-font team-name">{team.name}</span>
                 <ScoreInput team={team} send={send} />
               </div>
               <div className="team-pieces">
@@ -163,7 +163,7 @@ function Board({ view, send }: { view: GameView; send: Send }) {
       <Header view={view} send={send} />
       <div className="board-body">
         <div className={answering ? 'question wide' : 'question'}>
-          <div className="serif q-number">Q{view.questionIndex + 1}</div>
+          <div className="title-font q-number">Q{view.questionIndex + 1}</div>
           <Fit key={`${view.questionIndex}${view.phase}`} className="q-text" style={{ maxHeight: answering ? 420 : view.phase === 'result' ? 132 : 260 }} steps={QUESTION_STEPS(answering ? [44, 38, 32, 28, 24] : [30, 26, 22, 19])}>
             <h1>{view.questionText}</h1>
           </Fit>
@@ -218,7 +218,7 @@ function Answer({ view }: { view: GameView }) {
   const steps = [1, 2, 3, 4].flatMap((columns) => [26, 23, 20, 18].map((size) => ({ columnCount: String(columns), fontSize: `${size}px` })));
   return (
     <>
-      <Fit className="serif reveal" steps={[84, 70, 56, 44, 34].map((s) => ({ fontSize: `${s}px` }))}>
+      <Fit className="title-font reveal" steps={[84, 70, 56, 44, 34].map((s) => ({ fontSize: `${s}px` }))}>
         {formatNumber(answer)}
         {unit}
       </Fit>
@@ -347,7 +347,7 @@ function Finished({ view }: { view: GameView }) {
   const top = Math.max(1, ...teams.map((t) => t.score));
   return (
     <main className="finished">
-      <h1 className="serif">{view.name} 결과</h1>
+      <h1 className="title-font">{view.name} 결과</h1>
       <div className="podium">
         {teams.map((t) => (
           <div key={t.id} className={t.rank === 1 ? 'first' : ''}>
@@ -355,7 +355,7 @@ function Finished({ view }: { view: GameView }) {
             <div className="num bar" style={{ background: TEAM_COLORS[t.color], height: 84 + (252 * t.score) / top }}>
               {t.score}
             </div>
-            <div className="serif podium-name">{t.name}</div>
+            <div className="name-font podium-name">{t.name}</div>
           </div>
         ))}
       </div>

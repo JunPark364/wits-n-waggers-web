@@ -44,7 +44,7 @@ function Join({ id, onJoined }: { id: string; onJoined: (token: string) => void 
       <Link className="back" href="/">
         목록으로
       </Link>
-      <h1 className="serif join-title">{game.name}</h1>
+      <h1 className="title-font join-title">{game.name}</h1>
       <form
         onSubmit={async (e) => {
           e.preventDefault();
@@ -83,7 +83,7 @@ function PlayGame({ id, token, onLeave }: { id: string; token: string; onLeave: 
     if (view.phase !== 'lobby') return <Notice title="이미 시작한 게임이에요" />;
     return (
       <main className="notice">
-        <h1 className="serif">참가 신청이 거절됐어요</h1>
+        <h1 className="title-font">참가 신청이 거절됐어요</h1>
         <button type="button" className="btn" onClick={onLeave}>
           다시 신청하기
         </button>
@@ -110,7 +110,7 @@ function Screen({ view, me, send, onLeave }: { view: GameView; me: TeamView | un
       <>
         <div className="center">
           <Pair color="#fff" big={84} ghost />
-          <h1 className="serif my-name">{view.myName}</h1>
+          <h1 className="name-font my-name">{view.myName}</h1>
           <p>
             출제자의 승인을
             <br />
@@ -156,7 +156,7 @@ function Ready({ view, me }: { view: GameView; me: TeamView }) {
     <>
       <div className="center">
         <Pair color={TEAM_COLORS[me.color]} big={120} />
-        <h1 className="serif my-name large">{me.name}</h1>
+        <h1 className="name-font my-name large">{me.name}</h1>
         <p>
           {COLOR_NAMES[me.color]} 말로 참가해요.
           <br />곧 게임이 시작돼요.
@@ -166,7 +166,7 @@ function Ready({ view, me }: { view: GameView; me: TeamView }) {
         {view.teams.map((t) => (
           <li key={t.id}>
             <span className="square" style={{ background: TEAM_COLORS[t.color] }} />
-            {t.name}
+            <span className="name-font">{t.name}</span>
           </li>
         ))}
       </ul>
@@ -177,7 +177,7 @@ function Ready({ view, me }: { view: GameView; me: TeamView }) {
 const MyBar = ({ me }: { me: TeamView }) => (
   <div className="my-bar">
     <span className="square" style={{ background: TEAM_COLORS[me.color] }} />
-    <span className="serif">{me.name}</span>
+    <span className="name-font">{me.name}</span>
     <span className="num score-box" aria-label={`내 점수 ${me.score}점`}>
       {me.score}
     </span>
@@ -195,7 +195,7 @@ function Guess({ view, me, send }: { view: GameView; me: TeamView; send: Send })
   return (
     <>
       <MyBar me={me} />
-      <div className="serif phone-q">Q{view.questionIndex + 1}</div>
+      <div className="title-font phone-q">Q{view.questionIndex + 1}</div>
       <h1 className="phone-text">{view.questionText}</h1>
       {me.answer === null ? (
         <form
@@ -312,7 +312,7 @@ function RoundResult({ view, me }: { view: GameView; me: TeamView }) {
         정답은 {formatNumber(answer)}
         {unit}
       </div>
-      <h1 className={`serif round-gain${gainTotal(gain) ? ' scored' : ''}`}>+{gainTotal(gain)}점</h1>
+      <h1 className={`title-font round-gain${gainTotal(gain) ? ' scored' : ''}`}>+{gainTotal(gain)}점</h1>
       <ul className="round-lines">
         {me.answer !== null && (
           <li>
@@ -354,8 +354,8 @@ function FinalResult({ view, me }: { view: GameView; me: TeamView }) {
     <>
       <div className="center">
         <Pair color={TEAM_COLORS[me.color]} big={92} />
-        <div className="serif final-name">{me.name}</div>
-        <h1 className="serif final-rank">{mine.rank}등</h1>
+        <div className="name-font final-name">{me.name}</div>
+        <h1 className="title-font final-rank">{mine.rank}등</h1>
         <p>
           {mine.rank > 1 ? `${mine.score}점, 1등과 ${teams[0].score - mine.score}점 차이예요` : `${mine.score}점으로 ${winners > 1 ? '공동 우승' : '우승'}했어요`}
         </p>
@@ -365,7 +365,7 @@ function FinalResult({ view, me }: { view: GameView; me: TeamView }) {
           <li key={t.id} className={t.id === me.id ? 'mine' : ''}>
             <span className="num">{t.rank}</span>
             <span className="square" style={{ background: TEAM_COLORS[t.color] }} />
-            <span className="name">{t.name}</span>
+            <span className="name-font name">{t.name}</span>
             <span className="num">{t.score}</span>
           </li>
         ))}

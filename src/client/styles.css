@@ -17,7 +17,8 @@ button, input, textarea { font: inherit; }
 button { cursor: pointer; color: inherit; touch-action: manipulation; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.serif { font-family: 'Song Myung', 'Nanum Myeongjo', serif; font-weight: 400; }
+.title-font { font-family: 'Black Han Sans', 'Gothic A1', sans-serif; font-weight: 400; }
+.name-font { font-family: 'Do Hyeon', 'Gothic A1', sans-serif; font-weight: 400; }
 .num { font-family: Poppins, 'Gothic A1', sans-serif; font-weight: 700; }
 .muted { color: var(--muted); }
 .error { color: #ff9db3; }
@@ -85,7 +86,7 @@ textarea { resize: vertical; font-weight: 500; }
   width: 100%; min-height: 72px; display: flex; align-items: center; gap: 16px; padding: 12px 18px; text-align: left;
   border: 2px solid var(--line); border-radius: 6px; background: none; color: #fff; font-size: 17px; line-height: 1.4;
 }
-.question-list .serif { flex: none; width: 44px; font-size: 26px; }
+.question-list .title-font { flex: none; width: 44px; font-size: 26px; }
 .question-list .preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .question-list .empty { color: #b9b5c4; }
 .question-list button[aria-current='true'] { background: #fff; border-color: #fff; color: #000; }
@@ -113,11 +114,11 @@ textarea { resize: vertical; font-weight: 500; }
 .lobby-body section { flex: 1 1 440px; min-width: 0; }
 .stack { display: flex; flex-direction: column; gap: 12px; }
 .applicant { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 24px; border: 2px solid var(--line); border-radius: 8px; }
-.applicant .serif { flex: 1; min-width: 0; font-size: 32px; line-height: 1.2; }
+.applicant .name-font { flex: 1; min-width: 0; font-size: 32px; line-height: 1.2; }
 .applicant .btn { min-height: 52px; padding: 0 24px; font-size: 18px; }
 .slot { height: 76px; padding: 0 24px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; }
 .slot.filled { background: #fff; color: #000; border: solid; border-width: 0 16px; }
-.slot .serif { font-size: 32px; }
+.slot .name-font { font-size: 32px; }
 .slot .pieces { display: flex; align-items: flex-end; gap: 10px; }
 .lobby .btn.wide { margin-top: 28px; }
 
@@ -198,8 +199,10 @@ input.score { flex: none; width: 54px; height: 42px; padding: 0; border-radius: 
 .roster { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; }
 .roster li { display: flex; align-items: center; gap: 8px; }
 .roster .square, .final-list .square { width: 14px; height: 14px; }
+/* 도현은 같은 크기에서 작아 보여서 작은 목록만 키운다 */
+.roster .name-font, .final-list .name-font { font-size: 21px; }
 .my-bar { display: flex; align-items: center; gap: 10px; font-size: 26px; line-height: 36px; }
-.my-bar .serif { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.my-bar .name-font { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .score-box { min-width: 36px; height: 36px; padding: 0 8px; background: #fff; color: #000; font-size: 22px; text-align: center; }
 .phone-q { margin-top: 26px; font-size: 30px; line-height: 1; }
 .phone-text { margin-top: 12px; font-size: 21px; line-height: 1.45; text-wrap: balance; }
@@ -254,6 +257,6 @@ div.guess-label + .guess { margin-top: 10px; }
   .game-row .game-status { order: 0; flex: 1; min-width: 0; }
   .lobby h1, .create-head h1 { font-size: 40px; }
   .applicant { padding-left: 16px; }
-  .applicant .serif { font-size: 26px; }
+  .applicant .name-font { font-size: 26px; }
   .applicant .btn { padding: 0 16px; }
 }
