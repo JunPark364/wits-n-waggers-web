@@ -27,10 +27,7 @@ export function Home() {
   return (
     <main className="page home">
       <header>
-        <div>
-          <h1 className="title-font">재치와 눈치</h1>
-          <p>정답을 몰라도, 누가 맞을지 찍으면 이겨요.</p>
-        </div>
+        <h1 className="title-font">재치와 눈치</h1>
         <Link className="btn big" href="/new">
           게임 만들기
         </Link>

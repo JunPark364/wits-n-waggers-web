@@ -56,9 +56,8 @@ textarea { resize: vertical; font-weight: 500; }
 .page { max-width: 1248px; margin: 0 auto; padding: 56px 24px 48px; }
 .page h2 { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
 .home { max-width: 1168px; padding-top: 72px; }
-.home header { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; margin-bottom: 84px; }
+.home header { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; margin-bottom: 84px; }
 .home h1 { font-size: 96px; line-height: 1.05; }
-.home header p { margin-top: 18px; font-size: 22px; color: var(--muted); }
 .home h2 { font-size: 20px; }
 .game-list { display: flex; flex-direction: column; gap: 14px; }
 .game-row {
@@ -249,7 +248,7 @@ div.guess-label + .guess { margin-top: 10px; }
 @media (max-width: 640px) {
   .home { padding-top: 56px; }
   .home header { margin-bottom: 56px; }
-  .home header p, .home header .btn, .game-row .game-count { display: none; }
+  .home header .btn, .game-row .game-count { display: none; }
   .home h1 { font-size: 52px; }
   .home h2 { font-size: 18px; }
   .game-row { flex-wrap: wrap; gap: 14px; padding: 20px; font-size: 17px; }
